@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
+import QuickSearchBar from '@/components/QuickSearchBar'
 import { getFeaturedProjects, getHighYieldProjects, Project } from '@/lib/api'
 
 export const dynamic = 'force-dynamic'
@@ -145,6 +146,11 @@ export default function NewDevelopmentPage() {
       </div>
 
       <div className="max-w-8xl mx-auto px-4 sm:px-6 lg:px-8 px-4 py-12">
+        {/* Quick search bar — inline + docked on scroll */}
+        <div className="px-16">
+          <QuickSearchBar defaultTab="buy" />
+        </div>
+
         {/* Breadcrumb */}
         <div className="mb-8 text-sm text-gray-600 px-16">
           <Link href="/" className="hover:text-blue-600">Home</Link>

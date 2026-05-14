@@ -4,6 +4,7 @@ import { useState, useEffect, Suspense } from 'react'
 import { useSearchParams } from 'next/navigation'
 import PropertyCard from '@/components/PropertyCard'
 import CondoPropertyCard from '@/components/CondoPropertyCard'
+import QuickSearchBar from '@/components/QuickSearchBar'
 import Link from 'next/link'
 import { getProperties, transformProperty, type Property, type PropertyFilters } from '@/lib/api'
 
@@ -175,6 +176,9 @@ function RentPageContent() {
       </div>
 
       <div className="max-w-8xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        {/* Quick search bar — inline + docked on scroll */}
+        <QuickSearchBar defaultTab="rent" />
+
         {/* Breadcrumb */}
         <div className="mb-6 text-sm text-gray-600">
           <Link href="/" className="hover:text-blue-600">Home</Link>

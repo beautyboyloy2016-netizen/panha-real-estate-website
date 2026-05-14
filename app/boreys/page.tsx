@@ -5,6 +5,7 @@ import { useState, useEffect } from 'react'
 export const dynamic = 'force-dynamic'
 import PropertyCard from '@/components/PropertyCard'
 import BoreyPropertyCard from '@/components/BoreyPropertyCard'
+import QuickSearchBar from '@/components/QuickSearchBar'
 import Link from 'next/link'
 import { getProperties, transformProperty, type PropertyFilters } from '@/lib/api'
 
@@ -113,6 +114,9 @@ export default function BoreysPage() {
       </div>
 
       <div className="max-w-8xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        {/* Quick search bar — inline + docked on scroll */}
+        <QuickSearchBar defaultTab="buy" />
+
         <div className="mb-6 text-sm text-gray-600">
           <Link href="/" className="hover:text-blue-600">Home</Link>
           <span className="mx-2">/</span>
