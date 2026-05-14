@@ -18,11 +18,6 @@ const nextConfig: NextConfig = {
         port: "8000",
       },
       {
-        protocol: "http",
-        hostname: "192.168.1.5",
-        port: "8000",
-      },
-      {
         protocol: "https",
         hostname: "*.realestate.sourng.com",
       },
@@ -30,7 +25,6 @@ const nextConfig: NextConfig = {
     dangerouslyAllowSVG: true,
     unoptimized: true,
   },
-  allowedDevOrigins: ["192.168.1.5"],
 };
 
 export default nextConfig;

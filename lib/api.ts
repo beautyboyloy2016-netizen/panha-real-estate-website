@@ -1,6 +1,6 @@
 // API Configuration
 const API_URL =
-  process.env.NEXT_PUBLIC_API_URL || "http://192.168.1.14:8000/api";
+  process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api";
 
 export const apiUrl = API_URL;
 
