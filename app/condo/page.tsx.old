@@ -1,0 +1,173 @@
+'use client'
+
+import { useState } from 'react'
+import CondoPropertyCard from '@/components/CondoPropertyCard'
+
+export default function CandoPage() {
+  const [saleOrRent, setSaleOrRent] = useState('')
+  const [location, setLocation] = useState('')
+  const [bedrooms, setBedrooms] = useState('')
+  
+  const allProperties = [
+    {
+      id: '1',
+      title: 'Sky Tower Condo',
+      price: '380,000',
+      location: 'BKK1, Phnom Penh',
+      bedrooms: 2,
+      bathrooms: 2,
+      area: '88 sqm',
+      type: 'For Sale',
+      imageUrl: 'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00'
+    },
+    {
+      id: '2',
+      title: 'The Peak Residence',
+      price: '520,000',
+      location: 'Daun Penh, Phnom Penh',
+      bedrooms: 3,
+      bathrooms: 2,
+      area: '125 sqm',
+      type: 'For Sale',
+      imageUrl: 'https://images.unsplash.com/photo-1567496898669-ee935f5f647a'
+    },
+    {
+      id: '3',
+      title: 'Urban Living Condo',
+      price: '1,500',
+      location: 'Chamkarmon, Phnom Penh',
+      bedrooms: 2,
+      bathrooms: 2,
+      area: '92 sqm',
+      type: 'For Rent',
+      imageUrl: 'https://images.unsplash.com/photo-1515263487990-61b07816b324'
+    },
+    {
+      id: '4',
+      title: 'Riverside Condo',
+      price: '680,000',
+      location: 'Riverside, Phnom Penh',
+      bedrooms: 3,
+      bathrooms: 3,
+      area: '145 sqm',
+      type: 'For Sale',
+      imageUrl: 'https://images.unsplash.com/photo-1580587771525-78b9dba3b914'
+    },
+    {
+      id: '5',
+      title: 'Central Park Condo',
+      price: '420,000',
+      location: 'Toul Kork, Phnom Penh',
+      bedrooms: 2,
+      bathrooms: 2,
+      area: '95 sqm',
+      type: 'For Sale',
+      imageUrl: 'https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd'
+    },
+    {
+      id: '6',
+      title: 'Modern Sky Condo',
+      price: '2,200',
+      location: 'BKK1, Phnom Penh',
+      bedrooms: 3,
+      bathrooms: 2,
+      area: '118 sqm',
+      type: 'For Rent',
+      imageUrl: 'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688'
+    },
+    {
+      id: '7',
+      title: 'Luxury Heights Condo',
+      price: '750,000',
+      location: 'BKK1, Phnom Penh',
+      bedrooms: 3,
+      bathrooms: 3,
+      area: '160 sqm',
+      type: 'For Sale',
+      imageUrl: 'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00'
+    },
+    {
+      id: '8',
+      title: 'Garden View Apartments',
+      price: '1,800',
+      location: 'Toul Kork, Phnom Penh',
+      bedrooms: 2,
+      bathrooms: 2,
+      area: '95 sqm',
+      type: 'For Rent',
+      imageUrl: 'https://images.unsplash.com/photo-1515263487990-61b07816b324'
+    },
+  ]
+
+  const filteredProperties = allProperties.filter((property) => {
+    const matchesSaleOrRent = !saleOrRent || property.type === saleOrRent
+    const matchesLocation = !location || property.location.includes(location)
+    const matchesBedrooms = !bedrooms || property.bedrooms >= parseInt(bedrooms)
+    
+    return matchesSaleOrRent && matchesLocation && matchesBedrooms
+  })
+
+  const handleReset = () => {
+    setSaleOrRent('')
+    setLocation('')
+    setBedrooms('')
+  }
+
+  return (
+    <div className="min-h-screen bg-gray-50 py-12 px-16">
+      <div className="max-w-8xl mx-auto px-4 sm:px-6 lg:px-8 px-4 sm:px-6 lg:px-8">
+        <div className="mb-8">
+          <h1 className="text-4xl font-bold mb-4">Condominiums</h1>
+          <p className="text-gray-600">Modern condo living in prime locations</p>
+        </div>
+
+        <div className="bg-white p-6 rounded-lg shadow-md mb-8">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <select 
+              value={saleOrRent}
+              onChange={(e) => setSaleOrRent(e.target.value)}
+              className="border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-600"
+            >
+              <option value="">Sale or Rent</option>
+              <option value="For Sale">For Sale</option>
+              <option value="For Rent">For Rent</option>
+            </select>
+            <select 
+              value={location}
+              onChange={(e) => setLocation(e.target.value)}
+              className="border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-600"
+            >
+              <option value="">All Locations</option>
+              <option value="BKK1">BKK1</option>
+              <option value="Riverside">Riverside</option>
+              <option value="Toul Kork">Toul Kork</option>
+              <option value="Chamkarmon">Chamkarmon</option>
+              <option value="Daun Penh">Daun Penh</option>
+            </select>
+            <select 
+              value={bedrooms}
+              onChange={(e) => setBedrooms(e.target.value)}
+              className="border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-600"
+            >
+              <option value="">Bedrooms</option>
+              <option value="1">1+</option>
+              <option value="2">2+</option>
+              <option value="3">3+</option>
+            </select>
+            <button onClick={handleReset} className="btn-primary">Reset Filters</button>
+          </div>
+        </div>
+
+        <div className="mb-4 text-gray-600">
+          <span className="font-semibold text-gray-900">{filteredProperties.length}</span> properties found
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          {filteredProperties.map((property) => (
+            <CondoPropertyCard key={property.id} {...property} />
+          ))}
+        </div>
+      </div>
+    </div>
+  )
+}

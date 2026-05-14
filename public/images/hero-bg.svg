@@ -1,0 +1,36 @@
+<svg width="1920" height="1080" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="skyGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#1e3a5f;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#2d5a87;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#4a7c9b;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#skyGradient)"/>
+  <!-- City skyline silhouette -->
+  <rect x="0" y="700" width="100%" height="380" fill="#0f172a"/>
+  <rect x="100" y="550" width="80" height="530" fill="#1e293b"/>
+  <rect x="200" y="450" width="120" height="630" fill="#1e293b"/>
+  <rect x="350" y="500" width="100" height="580" fill="#1e293b"/>
+  <rect x="500" y="380" width="150" height="700" fill="#1e293b"/>
+  <rect x="700" y="420" width="80" height="660" fill="#1e293b"/>
+  <rect x="820" y="350" width="200" height="730" fill="#1e293b"/>
+  <rect x="1050" y="450" width="100" height="630" fill="#1e293b"/>
+  <rect x="1180" y="380" width="140" height="700" fill="#1e293b"/>
+  <rect x="1350" y="480" width="90" height="600" fill="#1e293b"/>
+  <rect x="1480" y="400" width="180" height="680" fill="#1e293b"/>
+  <rect x="1700" y="520" width="120" height="560" fill="#1e293b"/>
+  <rect x="1850" y="450" width="70" height="630" fill="#1e293b"/>
+  <!-- Window lights -->
+  <g fill="#fbbf24" opacity="0.6">
+    <rect x="220" y="480" width="15" height="20"/>
+    <rect x="260" y="520" width="15" height="20"/>
+    <rect x="530" y="420" width="20" height="25"/>
+    <rect x="580" y="480" width="20" height="25"/>
+    <rect x="860" y="400" width="25" height="30"/>
+    <rect x="920" y="450" width="25" height="30"/>
+    <rect x="1210" y="420" width="20" height="25"/>
+    <rect x="1520" y="450" width="25" height="30"/>
+    <rect x="1580" y="500" width="25" height="30"/>
+  </g>
+</svg>
