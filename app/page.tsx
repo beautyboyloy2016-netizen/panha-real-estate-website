@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 
 export const dynamic = 'force-dynamic'
 import Image from 'next/image'
@@ -50,6 +50,24 @@ export default function Home() {
 
   // Features checkboxes
   const [selectedFeatures, setSelectedFeatures] = useState<string[]>([])
+
+  // Docked search bar visibility (fades in once the hero search scrolls behind the navbar)
+  const [isSearchDocked, setIsSearchDocked] = useState(false)
+  const heroSearchRef = useRef<HTMLDivElement | null>(null)
+
+  useEffect(() => {
+    const node = heroSearchRef.current
+    if (!node || typeof IntersectionObserver === 'undefined') return
+
+    // Navbar is sticky at top with h-16 (~64px). We offset the observer root by that amount
+    // so the dock kicks in exactly when the hero search slides behind the navbar.
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsSearchDocked(!entry.isIntersecting),
+      { rootMargin: '-64px 0px 0px 0px', threshold: 0 }
+    )
+    observer.observe(node)
+    return () => observer.disconnect()
+  }, [])
 
   useEffect(() => {
     async function loadData() {
@@ -162,6 +180,74 @@ export default function Home() {
 
   return (
     <div suppressHydrationWarning>
+      {/* Docked search bar — fades in once the hero search scrolls behind the navbar */}
+      <div
+        aria-hidden={!isSearchDocked}
+        className={`fixed left-0 right-0 top-16 z-40 border-b border-gray-200 bg-white shadow-md transition-all duration-200 ease-out ${
+          isSearchDocked
+            ? 'translate-y-0 opacity-100'
+            : 'pointer-events-none -translate-y-full opacity-0'
+        }`}
+      >
+        <div className="max-w-8xl mx-auto flex flex-wrap items-center gap-2 px-4 py-3 sm:px-6 sm:gap-3 lg:px-8 lg:flex-nowrap">
+          {/* Compact Buy / Rent / Sell tabs */}
+          <div className="flex shrink-0 rounded-lg border-2 border-blue-600 overflow-hidden text-sm font-semibold">
+            {(['buy', 'rent', 'sell'] as const).map((tab) => (
+              <button
+                key={tab}
+                onClick={() => setActiveTab(tab)}
+                className={`px-3 py-1.5 transition-colors ${
+                  activeTab === tab
+                    ? 'bg-linear-to-r from-blue-600 to-purple-600 text-white'
+                    : 'bg-white text-gray-700 hover:bg-blue-50'
+                }`}
+              >
+                {tab.toUpperCase()}
+              </button>
+            ))}
+          </div>
+
+          {/* Home Type — hidden on small screens */}
+          <select
+            value={homeType}
+            onChange={(e) => setHomeType(e.target.value)}
+            aria-label="Home Type"
+            className="hidden md:block shrink-0 rounded-lg border-2 border-gray-200 bg-white px-3 py-1.5 text-sm text-gray-700 focus:border-blue-500 focus:outline-none"
+          >
+            <option value="">Home Type</option>
+            <option value="House">House</option>
+            <option value="Apartment">Apartment</option>
+            <option value="Condo">Condo</option>
+            <option value="Villa">Villa</option>
+            <option value="Townhouse">Townhouse</option>
+            <option value="Land">Land</option>
+            <option value="Commercial">Commercial</option>
+          </select>
+
+          {/* Search input — takes the remaining width */}
+          <div className="relative flex-1 min-w-0">
+            <i className="fas fa-search pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
+              placeholder="Find something..."
+              aria-label="Search"
+              className="w-full rounded-lg border-2 border-gray-200 bg-white py-1.5 pl-9 pr-3 text-sm text-gray-700 focus:border-blue-500 focus:outline-none"
+            />
+          </div>
+
+          <button
+            onClick={handleSearch}
+            className="flex shrink-0 items-center gap-2 rounded-lg bg-linear-to-r from-cyan-500 to-blue-500 px-4 py-1.5 text-sm font-bold text-white shadow transition-all duration-200 hover:from-cyan-600 hover:to-blue-600"
+          >
+            <i className="fas fa-search" />
+            <span className="hidden sm:inline">Search</span>
+          </button>
+        </div>
+      </div>
+
       {/* Hero Section - grows naturally with content */}
       <section
         className="relative bg-gray-900 transition-all duration-500"
@@ -178,7 +264,10 @@ export default function Home() {
             <p className="text-lg sm:text-xl md:text-2xl mb-6 sm:mb-8">Discover the perfect property in your ideal location</p>
 
             {/* Progressive Search Bar */}
-            <div className="bg-white/95 backdrop-blur-sm p-3 sm:p-4 md:p-6 rounded-xl sm:rounded-2xl shadow-2xl max-w-6xl mx-auto transition-all duration-500 mb-8">
+            <div
+              ref={heroSearchRef}
+              className="bg-white/95 backdrop-blur-sm p-3 sm:p-4 md:p-6 rounded-xl sm:rounded-2xl shadow-2xl max-w-6xl mx-auto transition-all duration-500 mb-8"
+            >
 
               {/* Tab Selection */}
               <div className="flex mb-6 gap-0">
