@@ -125,9 +125,15 @@ export default function QuickSearchBar({
       <button
         onClick={handleSearch}
         type="button"
-        className="flex shrink-0 items-center gap-2 rounded-lg bg-linear-to-r from-cyan-500 to-blue-500 px-4 py-1.5 text-sm font-bold text-white shadow transition-all duration-200 hover:from-cyan-600 hover:to-blue-600"
+        aria-label="Search"
+        className="flex shrink-0 items-center justify-center rounded-lg bg-linear-to-r from-cyan-500 to-blue-500 px-4 py-1.5 text-sm font-bold text-white shadow transition-all duration-200 hover:from-cyan-600 hover:to-blue-600"
       >
-        <i className="fas fa-search" />
+        {/* Mobile: icon only. ≥sm: text only. Wrapped in <span> so Tailwind's
+            display utilities aren't overridden by Font Awesome's
+            `.fas { display: inline-block }`. */}
+        <span className="inline sm:hidden" aria-hidden="true">
+          <i className="fas fa-search" />
+        </span>
         <span className="hidden sm:inline">Search</span>
       </button>
     </div>
